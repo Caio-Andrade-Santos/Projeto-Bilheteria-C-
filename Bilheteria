@@ -1,0 +1,92 @@
+#include <iostream>
+#include <stdlib.h>
+#include <iomanip>
+using namespace std;
+
+int linha = 40;
+int coluna = 15;
+int opcao;
+int preco;
+
+string **cinema;
+
+void CriarSala(){
+	cinema = new string*[linha];
+
+    for(int i = 0; i < linha; i++){
+        cinema[i] = new string[coluna];
+    }
+     string acentos = ".";
+    
+    for(int i = 0; i < linha; ++i)
+    {
+        for(int j = 0; j < coluna; ++j)
+        {
+            cinema[i][j] = acentos;
+        }
+    }
+}
+
+
+void SalaCinema(){
+	for(int i = 0; i < linha; ++i){
+        for(int j = 0; j < coluna; ++j)
+        {
+            cout << cinema[i][j] << " ";
+        }
+        cout << endl;
+		    }
+}
+
+void CalcularPreco(int linhaPreco){
+    if(linhaPreco >= 1 && linhaPreco <= 5){
+        preco += 50;
+    }
+    else if(linhaPreco >= 6 && linhaPreco <= 10){
+        preco += 30;
+    }
+    else{
+        preco += 10;
+    }
+}
+
+int main(int argc, char** argv){
+	int linhaReservada;
+	int colunaReservada;
+	CriarSala();
+	
+	do{
+		cout << "digite a opção desejada \n 0- finalizar \n 1-Reservar poltrona \n 2-Mapa de ocupacao \n 3-Faturamento \n Escreva aqui: ";
+		cin >> opcao;
+    switch(opcao)
+	{
+	case 0:
+		cout << "operação finalizada";
+		break;
+	
+	case 1:
+		cout<< "digite a fileira desejada valores entre 1-40 \n";
+		cin >> linhaReservada;
+		cout << "digite a coluna desejada valores entre 1-15 \n";
+		cin >> colunaReservada;
+		if(cinema[linhaReservada -1][colunaReservada -1] != "#"){
+		cinema[linhaReservada-1][colunaReservada -1] = "#";
+		cout << "reserva realizada com sucesso" << endl;
+		CalcularPreco(colunaReservada);
+		}
+		else{
+			cout << "nao foi possivel realizar a reserva" << endl;
+		}
+		break;
+	case 2:
+		SalaCinema();
+		break;
+	case 3:
+		cout << " o faturamento atual " << preco << endl;
+		break;
+	default:
+		break;
+	}
+	}while(opcao !=0);
+    return 0;
+}
